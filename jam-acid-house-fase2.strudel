@@ -1,0 +1,15 @@
+setcpm(125/4)
+
+samples({ free: 'free.wav' }, 'http://localhost:8765/')
+
+// FASE 2 — stab ácido + free vocal
+$: s("free").slow(8).gain(0.5).room(0.9).size(0.9)
+  .delay(0.4).delayfeedback(0.3).delaytime(0.25)
+
+$: note("<[c4, eb4, g4] [c4, f4, a4] [c4, eb4, g4] [bb3, d4, f4]>").sound("jazz")
+  .gain(0.25)
+  .lpf(sine.range(400, 2500).slow(8))
+  .lpq(8).crush(6)
+  .room(0.4).size(0.5)
+  .release(0.12)
+  .delay(0.2).delayfeedback(0.12).delaytime(0.125)
